@@ -30,6 +30,7 @@ export type Place =
   | "Paris";
 
 export interface ListingItem {
+  originalPricePerNight: number | undefined;
   id: string;
   title: string;
   place: Place;
@@ -39,6 +40,17 @@ export interface ListingItem {
   image: string;
   isGuestFavorite?: boolean;
   isFeaturedHotel?: boolean;
+
+  images?: string[];
+  pricePerNight?: number;
+  propertyType?: string;
+  guests?: number;
+  bedrooms?: number;
+  beds?: number;
+  baths?: number;
+  priceBadgeText?: string;
+  hostName?: string;
+  description?: string;
 }
 
 export interface ListingSection {
@@ -48,6 +60,7 @@ export interface ListingSection {
   region: Region;
   items: ListingItem[];
 }
+
 export interface DestinationItem {
   id: string;
   name: string;

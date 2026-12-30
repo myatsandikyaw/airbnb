@@ -1,12 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "leaflet/dist/leaflet.css";
 
 @custom-variant dark (&:is(.dark *));
 
-* {
+@font-face {
+  font-family: "Airbnb Cereal";
+  src: url("/fonts/AirbnbCereal_W_Lt.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Airbnb Cereal";
+  src: url("/fonts/AirbnbCereal_W_Bk.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Airbnb Cereal";
+  src: url("/fonts/AirbnbCereal_W_Md.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Airbnb Cereal";
+  src: url("/fonts/AirbnbCereal_W_Bd.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Airbnb Cereal";
+  src: url("/fonts/AirbnbCereal_W_XBd.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Airbnb Cereal";
+  src: url("/fonts/AirbnbCereal_W_Blk.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -21,7 +70,8 @@ body {
 }
 
 @theme {
-  --font-inter: "Inter", sans-serif;
+  --font-cereal: "Airbnb Cereal", sans-serif;
+  --font-figtree: "Airbnb Cereal", sans-serif;
   --color-marto: #183D32;
   --color-hero: #EAF0E5;
   --color-button: #183D32;
@@ -36,11 +86,11 @@ body {
   list-style-type: zero-no-dot;
 }
 
-
 @theme inline {
-  --font-inter: "Inter", sans-serif;
-  --font-heading: var(--font-sans);
-  --font-sans: "Geist Variable", sans-serif;
+  --font-cereal: "Airbnb Cereal", sans-serif;
+  --font-figtree: "Airbnb Cereal", sans-serif;
+  --font-heading: "Airbnb Cereal", sans-serif;
+  --font-sans: "Airbnb Cereal", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-marto: #183d32;
   --color-hero: #eaf0e5;
   --color-button: #183d32;
@@ -154,15 +204,24 @@ body {
 }
 
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
     @apply border-border outline-ring/50;
   }
 
-  body {
-    @apply bg-background text-foreground;
-  }
-
   html {
+    font-size: 16px;
     @apply font-sans;
   }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.5;
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.leaflet-container img {
+  max-width: none !important;
 }

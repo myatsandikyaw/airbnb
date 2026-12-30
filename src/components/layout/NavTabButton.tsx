@@ -1,23 +1,20 @@
-import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 
 interface NavTabButtonProps {
-  id?: string
   label?: string
   icon?: React.ReactNode
   active?: boolean
   onClick?: () => void
   isLoading?: boolean
+  className?: string
 }
 
 export function NavTabButtonSkeleton() {
   return (
-    <Card className="border-0 bg-transparent p-0 shadow-none">
-      <CardContent className="flex items-center gap-2 p-1">
-        <Skeleton className="h-5 w-5 rounded-full bg-gray-200/80" />
-        <Skeleton className="h-3.5 w-12 rounded-full bg-gray-200/80" />
-      </CardContent>
-    </Card>
+    <div className="flex items-center gap-3 pb-3 pt-1">
+      <Skeleton className="h-[48px] w-[48px] rounded-xl bg-gray-200/80" />
+      <Skeleton className="h-4 w-16 rounded-full bg-gray-200/80" />
+    </div>
   )
 }
 
@@ -27,6 +24,7 @@ export function NavTabButton({
   active = false,
   onClick,
   isLoading = false,
+  className,
 }: NavTabButtonProps) {
   if (isLoading) {
     return <NavTabButtonSkeleton />
@@ -36,14 +34,20 @@ export function NavTabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`flex cursor-pointer flex-col items-center gap-1.5 border-b-2 pb-2 pt-1 text-xs font-medium transition-colors ${
+      className={`group flex cursor-pointer items-center gap-3 border-b-2 pb-3 pt-1 text-[15px] font-medium transition-colors ${
         active
-          ? 'border-gray-900 text-gray-900'
-          : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-900'
+          ? 'border-[#222222] text-[#111111]'
+          : 'border-transparent text-[#717171] hover:text-[#111111]'
       }`}
     >
-      {icon}
-      <span>{label}</span>
+      <span className="flex h-[48px] w-[48px] shrink-0 items-center justify-center transition-transform duration-200 ease-out group-hover:scale-125 [&>img]:h-[48px] [&>img]:w-[48px] [&>svg]:h-[48px] [&>svg]:w-[48px]">
+        {icon}
+      </span>
+      <span
+        className={`origin-left whitespace-nowrap text-[15px] font-medium transition-all duration-200 ease-out group-hover:scale-[1.06] group-hover:font-semibold ${className ?? ''}`}
+      >
+        {label}
+      </span>
     </button>
   )
 }

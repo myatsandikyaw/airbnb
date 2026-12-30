@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ChevronRight } from 'lucide-react'
 import type { ListingItem, ListingSection } from '#/data/listings/types'
 import { Skeleton } from '@/components/ui/skeleton'
 import ListingCard, { ListingCardSkeleton } from './ListingCard'
@@ -38,15 +38,9 @@ export function ListingCarouselSectionSkeleton({ count }: { count?: number }) {
 
   return (
     <section className="space-y-4">
-      <div className="flex items-start justify-between gap-4">
-        <div className="space-y-2">
-          <Skeleton className="h-3.5 w-44 rounded-full bg-gray-200/80" />
-          <Skeleton className="h-3 w-28 rounded-full bg-gray-200/80" />
-        </div>
-        <div className="flex items-center gap-2">
-          <Skeleton className="h-8 w-8 rounded-full bg-gray-200/80" />
-          <Skeleton className="h-8 w-8 rounded-full bg-gray-200/80" />
-        </div>
+      <div className="space-y-2">
+        <Skeleton className="h-3.5 w-44 rounded-full bg-gray-200/80" />
+        <Skeleton className="h-3 w-28 rounded-full bg-gray-200/80" />
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
@@ -66,26 +60,11 @@ export default function ListingCarouselSection({
   isLoading = false,
 }: ListingCarouselSectionProps) {
   const perView = useCardsPerView()
-  const [page, setPage] = useState(0)
-
   const items = section?.items ?? []
-  const totalPages = Math.max(1, Math.ceil(items.length / perView))
-
-  useEffect(() => {
-    setPage((prev) => Math.min(prev, totalPages - 1))
-  }, [totalPages])
-
-  const visibleItems = useMemo(() => {
-    const start = page * perView
-    return items.slice(start, start + perView)
-  }, [items, page, perView])
 
   if (isLoading || !section) {
     return <ListingCarouselSectionSkeleton count={perView} />
   }
-
-  const canPrev = page > 0
-  const canNext = page < totalPages - 1
 
   return (
     <section className="space-y-4">
@@ -104,38 +83,21 @@ export default function ListingCarouselSection({
             <p className="mt-0.5 text-sm text-gray-500">{section.subtitle}</p>
           )}
         </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label={`Previous ${section.title}`}
-            disabled={!canPrev}
-            onClick={() => setPage((p) => Math.max(0, p - 1))}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white text-gray-800 transition hover:border-gray-900 disabled:cursor-not-allowed disabled:opacity-35"
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            type="button"
-            aria-label={`Next ${section.title}`}
-            disabled={!canNext}
-            onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white text-gray-800 transition hover:border-gray-900 disabled:cursor-not-allowed disabled:opacity-35"
-          >
-            <ChevronRight size={16} />
-          </button>
-        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-        {visibleItems.map((item) => (
-          <ListingCard
+      <div className="flex gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {items.map((item) => (
+          <div
             key={item.id}
-            item={item}
-            liked={Boolean(likedIds[item.id])}
-            onToggleLike={onToggleLike ?? (() => {})}
-            onSelect={onSelectItem}
-          />
+            className="w-[82%] shrink-0 sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] xl:w-[calc((100%-5rem)/6)]"
+          >
+            <ListingCard
+              item={item}
+              liked={Boolean(likedIds[item.id])}
+              onToggleLike={onToggleLike ?? (() => {})}
+              onSelect={onSelectItem}
+            />
+          </div>
         ))}
       </div>
     </section>
